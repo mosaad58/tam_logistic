@@ -1,6 +1,7 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Ship, FileCheck, Truck, Warehouse, Globe, ArrowRight } from "lucide-react";
+import { Link } from "wouter";
 
 export default function Services() {
   const { t } = useLanguage();
@@ -88,10 +89,12 @@ export default function Services() {
                   {t(service.descKey)}
                 </p>
                 
-                <div className="flex items-center gap-2 text-accent font-semibold group cursor-pointer">
-                  <span>Learn more</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </div>
+                <Link href="/contact">
+                  <div className="flex items-center gap-2 text-accent font-semibold group cursor-pointer hover:text-accent/80 transition-colors">
+                    <span>{t('common.learn_more') || 'Learn more'}</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </Link>
               </div>
             </div>
           ))}
