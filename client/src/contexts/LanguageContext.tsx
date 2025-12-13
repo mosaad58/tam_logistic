@@ -37,6 +37,15 @@ const translations: Record<Language, Record<string, string>> = {
     'contact.form.submit': 'Send Message',
     'footer.rights': '© 2025 TAM LOGISTIC LLC. All rights reserved.',
     'footer.terms': 'Terms & Conditions',
+    'tools.clock.title': 'Global World Clock',
+    'tools.calculator.title': 'CBM Volume Calculator',
+    'tools.calc.length': 'Length (cm)',
+    'tools.calc.width': 'Width (cm)',
+    'tools.calc.height': 'Height (cm)',
+    'tools.calc.quantity': 'Quantity',
+    'tools.calc.calculate': 'Calculate Volume',
+    'tools.calc.result': 'Total Volume:',
+    'tools.calc.cbm': 'CBM',
   },
   ar: {
     'nav.home': 'الرئيسية',
@@ -65,6 +74,15 @@ const translations: Record<Language, Record<string, string>> = {
     'contact.form.submit': 'إرسال الرسالة',
     'footer.rights': '© 2025 تام لوجستيك. جميع الحقوق محفوظة.',
     'footer.terms': 'الشروط والأحكام',
+    'tools.clock.title': 'التوقيت العالمي',
+    'tools.calculator.title': 'حاسبة الأحجام (CBM)',
+    'tools.calc.length': 'الطول (سم)',
+    'tools.calc.width': 'العرض (سم)',
+    'tools.calc.height': 'الارتفاع (سم)',
+    'tools.calc.quantity': 'العدد',
+    'tools.calc.calculate': 'احسب الحجم',
+    'tools.calc.result': 'الحجم الإجمالي:',
+    'tools.calc.cbm': 'متر مكعب',
   }
 };
 

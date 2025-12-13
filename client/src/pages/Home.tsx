@@ -1,13 +1,13 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Ship, Plane, FileCheck, Globe, Truck, Building2 } from "lucide-react";
-import { MapView } from "@/components/Map";
+import { Ship, FileCheck, Truck, Building2 } from "lucide-react";
+import { WorldClock } from "@/components/WorldClock";
+import { CBMCalculator } from "@/components/CBMCalculator";
+import { Link } from "wouter";
 
 export default function Home() {
-  const { t, dir } = useLanguage();
+  const { t } = useLanguage();
 
   return (
     <div className="flex flex-col gap-0">
@@ -30,48 +30,27 @@ export default function Home() {
             <p className="text-xl md:text-2xl mb-8 text-white/90">
               {t('hero.subtitle')}
             </p>
-            <Button size="lg" className="bg-accent hover:bg-accent/90 text-white border-none text-lg px-8">
-              {t('hero.cta')}
-            </Button>
+            <Link href="/contact">
+              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white border-none text-lg px-8">
+                {t('hero.cta')}
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* About Section */}
-      <section id="about" className="py-20 bg-background">
-        <div className="container grid md:grid-cols-2 gap-12 items-center">
-          <div className="order-2 md:order-1">
-            <div className="relative rounded-lg overflow-hidden shadow-xl">
-              <img 
-                src="/images/about-global.jpg" 
-                alt="Global Network" 
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </div>
-          <div className="order-1 md:order-2">
-            <h2 className="text-3xl font-bold mb-6 text-primary border-b-4 border-accent inline-block pb-2">
-              {t('about.title')}
-            </h2>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-              {t('about.desc')}
-            </p>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="flex items-center gap-3 p-4 bg-secondary rounded-lg">
-                <Globe className="w-8 h-8 text-accent" />
-                <span className="font-semibold">Global Reach</span>
-              </div>
-              <div className="flex items-center gap-3 p-4 bg-secondary rounded-lg">
-                <FileCheck className="w-8 h-8 text-accent" />
-                <span className="font-semibold">Licensed</span>
-              </div>
-            </div>
+      {/* Tools Section */}
+      <section className="py-12 bg-background -mt-16 relative z-20">
+        <div className="container">
+          <div className="grid md:grid-cols-2 gap-8">
+            <WorldClock />
+            <CBMCalculator />
           </div>
         </div>
       </section>
 
-      {/* Services Section */}
-      <section id="services" className="py-20 bg-secondary/30">
+      {/* Services Preview */}
+      <section className="py-20 bg-secondary/30">
         <div className="container">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold mb-4 text-primary">
@@ -81,7 +60,6 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {/* Service 1 */}
             <Card className="border-none shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
               <div className="h-48 overflow-hidden">
                 <img 
@@ -103,7 +81,6 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            {/* Service 2 */}
             <Card className="border-none shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
               <div className="h-48 overflow-hidden">
                 <img 
@@ -125,7 +102,6 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            {/* Service 3 */}
             <Card className="border-none shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
               <div className="h-48 bg-primary/5 flex items-center justify-center">
                 <Building2 className="w-20 h-20 text-primary/20" />
@@ -144,97 +120,6 @@ export default function Home() {
             </Card>
           </div>
         </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="py-20 bg-background">
-        <div className="container">
-          <div className="grid md:grid-cols-2 gap-12">
-            <div>
-              <h2 className="text-3xl font-bold mb-6 text-primary">
-                {t('contact.title')}
-              </h2>
-              <p className="text-muted-foreground mb-8">
-                Get in touch with us for any inquiries about our logistics services.
-              </p>
-              
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center text-accent shrink-0">
-                    <Building2 className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold mb-1">{t('contact.address')}</h3>
-                    <p className="text-muted-foreground">Cairo, Egypt</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center text-accent shrink-0">
-                    <Truck className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold mb-1">{t('contact.phone')}</h3>
-                    <p className="text-muted-foreground" dir="ltr">00201222233255</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center text-accent shrink-0">
-                    <Globe className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold mb-1">{t('contact.email')}</h3>
-                    <p className="text-muted-foreground">TAMIMPORT@OUTLOOK.COM</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <Card>
-              <CardContent className="p-6">
-                <form className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <label className="text-sm font-medium">{t('contact.form.name')}</label>
-                      <Input placeholder={t('contact.form.name')} />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-sm font-medium">{t('contact.form.email')}</label>
-                      <Input placeholder={t('contact.form.email')} />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium">{t('contact.form.message')}</label>
-                    <Textarea placeholder={t('contact.form.message')} className="min-h-[120px]" />
-                  </div>
-                  <Button className="w-full bg-primary hover:bg-primary/90">
-                    {t('contact.form.submit')}
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Map Section */}
-      <section className="h-[400px] w-full bg-secondary/20">
-        <MapView 
-          className="w-full h-full"
-          onMapReady={(map: google.maps.Map) => {
-            // Initialize map centered on Cairo
-            map.setCenter({ lat: 30.0444, lng: 31.2357 });
-            map.setZoom(12);
-            
-            // Add marker for Cairo location
-            new google.maps.Marker({
-              position: { lat: 30.0444, lng: 31.2357 },
-              map: map,
-              title: "TAM LOGISTIC LLC"
-            });
-          }}
-        />
       </section>
     </div>
   );

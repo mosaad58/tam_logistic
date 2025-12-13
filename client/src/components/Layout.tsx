@@ -1,6 +1,6 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Button } from "@/components/ui/button";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Globe, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -8,6 +8,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 export default function Layout({ children }: { children: React.ReactNode }) {
   const { language, setLanguage, t, dir } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
+  const [location] = useLocation();
 
   const toggleLanguage = () => {
     setLanguage(language === 'en' ? 'ar' : 'en');
@@ -15,9 +16,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const navItems = [
     { key: 'nav.home', href: '/' },
-    { key: 'nav.about', href: '#about' },
-    { key: 'nav.services', href: '#services' },
-    { key: 'nav.contact', href: '#contact' },
+    { key: 'nav.about', href: '/about' },
+    { key: 'nav.services', href: '/services' },
+    { key: 'nav.contact', href: '/contact' },
   ];
 
   return (
@@ -25,23 +26,25 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {/* Navigation */}
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 items-center justify-between">
-          <div className="flex items-center gap-2 font-bold text-xl text-primary">
-            <div className="w-8 h-8 bg-primary text-primary-foreground flex items-center justify-center rounded">
-              TL
+          <Link href="/">
+            <div className="flex items-center gap-2 font-bold text-xl text-primary cursor-pointer">
+              <div className="w-8 h-8 bg-primary text-primary-foreground flex items-center justify-center rounded">
+                TL
+              </div>
+              <span>TAM LOGISTIC</span>
             </div>
-            <span>TAM LOGISTIC</span>
-          </div>
+          </Link>
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-6">
             {navItems.map((item) => (
-              <a 
-                key={item.key} 
-                href={item.href}
-                className="text-sm font-medium transition-colors hover:text-primary"
-              >
-                {t(item.key)}
-              </a>
+              <Link key={item.key} href={item.href}>
+                <a className={`text-sm font-medium transition-colors hover:text-primary ${
+                  location === item.href ? 'text-primary font-bold' : 'text-muted-foreground'
+                }`}>
+                  {t(item.key)}
+                </a>
+              </Link>
             ))}
             <Button 
               variant="ghost" 
@@ -72,14 +75,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <SheetContent side={dir === 'rtl' ? 'right' : 'left'}>
                 <div className="flex flex-col gap-4 mt-8">
                   {navItems.map((item) => (
-                    <a 
-                      key={item.key} 
-                      href={item.href}
-                      className="text-lg font-medium hover:text-primary"
-                      onClick={() => setIsOpen(false)}
-                    >
-                      {t(item.key)}
-                    </a>
+                    <Link key={item.key} href={item.href}>
+                      <a 
+                        className={`text-lg font-medium hover:text-primary ${
+                          location === item.href ? 'text-primary font-bold' : 'text-muted-foreground'
+                        }`}
+                        onClick={() => setIsOpen(false)}
+                      >
+                        {t(item.key)}
+                      </a>
+                    </Link>
                   ))}
                 </div>
               </SheetContent>
