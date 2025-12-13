@@ -1,0 +1,103 @@
+import React, { createContext, useContext, useState, useEffect } from 'react';
+
+type Language = 'en' | 'ar';
+
+interface LanguageContextType {
+  language: Language;
+  setLanguage: (lang: Language) => void;
+  t: (key: string) => string;
+  dir: 'ltr' | 'rtl';
+}
+
+const translations: Record<Language, Record<string, string>> = {
+  en: {
+    'nav.home': 'Home',
+    'nav.about': 'About Us',
+    'nav.services': 'Services',
+    'nav.contact': 'Contact',
+    'hero.title': 'Global Logistics Solutions',
+    'hero.subtitle': 'Connecting Egypt to the World with Efficiency and Reliability',
+    'hero.cta': 'Get a Quote',
+    'about.title': 'About TAM LOGISTIC',
+    'about.desc': 'A specialized Egyptian company in logistics and mineral cultivation. We operate in freight, customs clearance, and specialize in import/export of various commodities.',
+    'services.title': 'Our Services',
+    'service.freight': 'International Freight',
+    'service.freight.desc': 'Handling all international and local freight for import and export of various commodities.',
+    'service.customs': 'Customs Clearance',
+    'service.customs.desc': 'Complete customs clearance services with licensed offices in Egypt, Oman, and UAE.',
+    'service.solutions': 'Business Solutions',
+    'service.solutions.desc': 'Providing specialized solutions for companies and factories with attention to detail.',
+    'contact.title': 'Contact Us',
+    'contact.address': 'Cairo - Egypt',
+    'contact.phone': 'Phone',
+    'contact.email': 'Email',
+    'contact.form.name': 'Name',
+    'contact.form.email': 'Email',
+    'contact.form.message': 'Message',
+    'contact.form.submit': 'Send Message',
+    'footer.rights': '© 2025 TAM LOGISTIC LLC. All rights reserved.',
+    'footer.terms': 'Terms & Conditions',
+  },
+  ar: {
+    'nav.home': 'الرئيسية',
+    'nav.about': 'من نحن',
+    'nav.services': 'خدماتنا',
+    'nav.contact': 'اتصل بنا',
+    'hero.title': 'حلول لوجستية عالمية',
+    'hero.subtitle': 'نربط مصر بالعالم بكفاءة وموثوقية',
+    'hero.cta': 'اطلب عرض سعر',
+    'about.title': 'عن شركة تام لوجستيك',
+    'about.desc': 'شركة مصرية متخصصة في الشحنات اللوجستية وزراعة المعدني. تعمل الشركة في مجال الشحن والتخليص الجمركي، وتتخصص في استيراد وتصدير مختلف السلع.',
+    'services.title': 'خدماتنا',
+    'service.freight': 'الشحن الدولي',
+    'service.freight.desc': 'التعامل مع جميع أنواع الشحن الدولي والمحلي لاستيراد وتصدير مختلف السلع.',
+    'service.customs': 'التخليص الجمركي',
+    'service.customs.desc': 'خدمات تخليص جمركي كاملة مع مكاتب مرخصة في مصر وعمان والإمارات.',
+    'service.solutions': 'حلول الأعمال',
+    'service.solutions.desc': 'توفير حلول متخصصة للشركات والمصانع مع الاهتمام بالتفاصيل ومتابعة الإجراءات.',
+    'contact.title': 'اتصل بنا',
+    'contact.address': 'القاهرة - مصر',
+    'contact.phone': 'الهاتف',
+    'contact.email': 'البريد الإلكتروني',
+    'contact.form.name': 'الاسم',
+    'contact.form.email': 'البريد الإلكتروني',
+    'contact.form.message': 'الرسالة',
+    'contact.form.submit': 'إرسال الرسالة',
+    'footer.rights': '© 2025 تام لوجستيك. جميع الحقوق محفوظة.',
+    'footer.terms': 'الشروط والأحكام',
+  }
+};
+
+const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+
+export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const [language, setLanguage] = useState<Language>('en');
+
+  useEffect(() => {
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = language;
+  }, [language]);
+
+  const t = (key: string) => {
+    return translations[language][key] || key;
+  };
+
+  return (
+    <LanguageContext.Provider value={{ 
+      language, 
+      setLanguage, 
+      t,
+      dir: language === 'ar' ? 'rtl' : 'ltr'
+    }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+}
+
+export function useLanguage() {
+  const context = useContext(LanguageContext);
+  if (context === undefined) {
+    throw new Error('useLanguage must be used within a LanguageProvider');
+  }
+  return context;
+}
