@@ -89,11 +89,9 @@ export default function Services() {
                   {t(service.descKey)}
                 </p>
                 
-                <Link href="/contact">
-                  <div className="flex items-center gap-2 text-accent font-semibold group cursor-pointer hover:text-accent/80 transition-colors">
-                    <span>{t('common.learn_more') || 'Learn more'}</span>
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </div>
+                <Link href="/contact" className="flex items-center gap-2 text-accent font-semibold group cursor-pointer hover:text-accent/80 transition-colors">
+                  <span>{t('common.learn_more') || 'Learn more'}</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
             </div>

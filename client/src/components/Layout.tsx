@@ -38,12 +38,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-6">
             {navItems.map((item) => (
-              <Link key={item.key} href={item.href}>
-                <a className={`text-sm font-medium transition-colors hover:text-primary ${
-                  location === item.href ? 'text-primary font-bold' : 'text-muted-foreground'
-                }`}>
-                  {t(item.key)}
-                </a>
+              <Link key={item.key} href={item.href} className={`text-sm font-medium transition-colors hover:text-primary ${
+                location === item.href ? 'text-primary font-bold' : 'text-muted-foreground'
+              }`}>
+                {t(item.key)}
               </Link>
             ))}
             <Button 
@@ -75,15 +73,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <SheetContent side={dir === 'rtl' ? 'right' : 'left'}>
                 <div className="flex flex-col gap-4 mt-8">
                   {navItems.map((item) => (
-                    <Link key={item.key} href={item.href}>
-                      <a 
-                        className={`text-lg font-medium hover:text-primary ${
-                          location === item.href ? 'text-primary font-bold' : 'text-muted-foreground'
-                        }`}
-                        onClick={() => setIsOpen(false)}
-                      >
-                        {t(item.key)}
-                      </a>
+                    <Link 
+                      key={item.key} 
+                      href={item.href}
+                      className={`text-lg font-medium hover:text-primary ${
+                        location === item.href ? 'text-primary font-bold' : 'text-muted-foreground'
+                      }`}
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {t(item.key)}
                     </Link>
                   ))}
                 </div>
