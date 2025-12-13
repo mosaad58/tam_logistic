@@ -92,21 +92,33 @@ const FORGE_BASE_URL =
   "https://forge.butterfly-effect.dev";
 const MAPS_PROXY_URL = `${FORGE_BASE_URL}/v1/maps/proxy`;
 
+let mapScriptPromise: Promise<void> | null = null;
+
 function loadMapScript() {
-  return new Promise(resolve => {
+  if (mapScriptPromise) return mapScriptPromise;
+
+  if (window.google && window.google.maps) {
+    return Promise.resolve();
+  }
+
+  mapScriptPromise = new Promise((resolve, reject) => {
     const script = document.createElement("script");
     script.src = `${MAPS_PROXY_URL}/maps/api/js?key=${API_KEY}&v=weekly&libraries=marker,places,geocoding,geometry`;
     script.async = true;
     script.crossOrigin = "anonymous";
     script.onload = () => {
-      resolve(null);
-      script.remove(); // Clean up immediately
+      resolve();
+      // Do not remove script tag as it might be needed by other components or re-renders
     };
-    script.onerror = () => {
-      console.error("Failed to load Google Maps script");
+    script.onerror = (e) => {
+      console.error("Failed to load Google Maps script", e);
+      mapScriptPromise = null; // Reset promise on error so we can try again
+      reject(e);
     };
     document.head.appendChild(script);
   });
+  
+  return mapScriptPromise;
 }
 
 interface MapViewProps {
