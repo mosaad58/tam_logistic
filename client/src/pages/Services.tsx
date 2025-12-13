@@ -1,82 +1,100 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Ship, FileCheck, Truck, Building2 } from "lucide-react";
+import { Ship, FileCheck, Truck, Warehouse, Globe, ArrowRight } from "lucide-react";
 
 export default function Services() {
   const { t } = useLanguage();
 
+  const services = [
+    {
+      id: 'freight',
+      icon: Ship,
+      image: '/images/service-freight.jpg',
+      titleKey: 'service.freight',
+      descKey: 'service.freight.detail'
+    },
+    {
+      id: 'customs',
+      icon: FileCheck,
+      image: '/images/service-customs.jpg',
+      titleKey: 'service.customs',
+      descKey: 'service.customs.detail'
+    },
+    {
+      id: 'warehousing',
+      icon: Warehouse,
+      image: '/images/service-warehousing.jpg',
+      titleKey: 'service.warehousing',
+      descKey: 'service.warehousing.detail'
+    },
+    {
+      id: 'importexport',
+      icon: Globe,
+      image: '/images/service-import-export.jpg',
+      titleKey: 'service.importexport',
+      descKey: 'service.importexport.detail'
+    },
+    {
+      id: 'solutions',
+      icon: Truck,
+      image: '/images/service-solutions.jpg',
+      titleKey: 'service.solutions',
+      descKey: 'service.solutions.detail'
+    }
+  ];
+
   return (
-    <div className="min-h-screen bg-secondary/30 py-20">
+    <div className="min-h-screen bg-background py-20">
       <div className="container">
-        <div className="text-center mb-16">
-          <h1 className="text-4xl font-bold mb-4 text-primary">
+        <div className="text-center mb-20">
+          <h1 className="text-4xl md:text-5xl font-bold mb-6 text-primary">
             {t('services.title')}
           </h1>
-          <div className="w-24 h-1 bg-accent mx-auto rounded-full" />
+          <div className="w-24 h-1 bg-accent mx-auto rounded-full mb-8" />
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            {t('about.desc')}
+          </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {/* Service 1 */}
-          <Card className="border-none shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
-            <div className="h-48 overflow-hidden">
-              <img 
-                src="/images/service-freight.jpg" 
-                alt="Freight Services" 
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-            </div>
-            <CardHeader>
-              <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4 text-primary">
-                <Ship className="w-6 h-6" />
+        <div className="space-y-24">
+          {services.map((service, index) => (
+            <div 
+              key={service.id} 
+              className={`flex flex-col md:flex-row gap-12 items-center ${
+                index % 2 === 1 ? 'md:flex-row-reverse' : ''
+              }`}
+            >
+              <div className="flex-1 w-full">
+                <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-video group">
+                  <img 
+                    src={service.image} 
+                    alt={t(service.titleKey)} 
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors duration-500" />
+                </div>
               </div>
-              <CardTitle>{t('service.freight')}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">
-                {t('service.freight.desc')}
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* Service 2 */}
-          <Card className="border-none shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
-            <div className="h-48 overflow-hidden">
-              <img 
-                src="/images/service-customs.jpg" 
-                alt="Customs Clearance" 
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-            </div>
-            <CardHeader>
-              <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4 text-primary">
-                <FileCheck className="w-6 h-6" />
+              
+              <div className="flex-1 space-y-6">
+                <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary">
+                  <service.icon className="w-8 h-8" />
+                </div>
+                
+                <h2 className="text-3xl font-bold text-primary">
+                  {t(service.titleKey)}
+                </h2>
+                
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  {t(service.descKey)}
+                </p>
+                
+                <div className="flex items-center gap-2 text-accent font-semibold group cursor-pointer">
+                  <span>Learn more</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </div>
               </div>
-              <CardTitle>{t('service.customs')}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">
-                {t('service.customs.desc')}
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* Service 3 */}
-          <Card className="border-none shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
-            <div className="h-48 bg-primary/5 flex items-center justify-center">
-              <Building2 className="w-20 h-20 text-primary/20" />
             </div>
-            <CardHeader>
-              <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4 text-primary">
-                <Truck className="w-6 h-6" />
-              </div>
-              <CardTitle>{t('service.solutions')}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">
-                {t('service.solutions.desc')}
-              </p>
-            </CardContent>
-          </Card>
+          ))}
         </div>
       </div>
     </div>

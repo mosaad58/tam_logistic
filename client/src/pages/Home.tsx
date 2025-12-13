@@ -103,8 +103,12 @@ export default function Home() {
             </Card>
 
             <Card className="border-none shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
-              <div className="h-48 bg-primary/5 flex items-center justify-center">
-                <Building2 className="w-20 h-20 text-primary/20" />
+              <div className="h-48 overflow-hidden">
+                <img 
+                  src="/images/service-solutions.jpg" 
+                  alt="Business Solutions" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
               </div>
               <CardHeader>
                 <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4 text-primary">
