@@ -32,7 +32,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-xl mb-1">{t('contact.address')}</h3>
-                  <p className="text-muted-foreground text-lg">Cairo, Egypt</p>
+                  <p className="text-muted-foreground text-lg">X86F+H28, Maadi as Sarayat Al Gharbeyah, Maadi, Cairo Governorate 4064123, Egypt</p>
                 </div>
               </div>
               
@@ -88,12 +88,13 @@ export default function Contact() {
           <MapView 
             className="w-full h-full"
             onMapReady={(map: google.maps.Map) => {
-              map.setCenter({ lat: 30.0444, lng: 31.2357 });
-              map.setZoom(13);
+              const location = { lat: 29.9614158, lng: 31.3225845 };
+              map.setCenter(location);
+              map.setZoom(17);
               new google.maps.Marker({
-                position: { lat: 30.0444, lng: 31.2357 },
+                position: location,
                 map: map,
-                title: "TAM LOGISTIC LLC"
+                title: "TAM NEW PROJECT"
               });
             }}
           />
