@@ -1,15 +1,15 @@
 from PIL import Image, ImageDraw, ImageFont
 import os
 
-def create_logo(text, output_path, width=800, height=200, bg_color=(255, 255, 255, 0), text_color=(255, 255, 255, 255)):
+def create_logo(text, output_path, width=1000, height=300, bg_color=(255, 255, 255, 0), text_color=(255, 255, 255, 255)):
     # Create a transparent image
     img = Image.new('RGBA', (width, height), bg_color)
     draw = ImageDraw.Draw(img)
     
-    # Load a font (using a default one if custom is not available, but trying to find a bold one)
+    # Load a font
     try:
         # Try to use a system font that looks professional
-        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 120)
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 140)
     except IOError:
         font = ImageFont.load_default()
     

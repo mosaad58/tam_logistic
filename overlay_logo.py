@@ -42,37 +42,35 @@ def find_coeffs(pa, pb):
     res = np.dot(np.linalg.inv(A.T * A) * A.T, B)
     return np.array(res).reshape(8)
 
-# 1. Hero Image (Container) - Needs perspective
-# Assuming container side is roughly in the middle-left
-# Points: Top-Left, Top-Right, Bottom-Right, Bottom-Left
+# 1. Hero Image (Container) - Adjusted perspective to be more centered and visible
 overlay_logo(
     "/home/ubuntu/tam_logistic/base_hero.jpg",
     "/home/ubuntu/tam_logistic/logo_white.png",
     "/home/ubuntu/tam_logistic/client/public/images/hero-logistics.jpg",
-    position=(0,0), # Ignored for perspective
-    size=(800, 200),
-    perspective_points=[(480, 450), (950, 410), (950, 650), (480, 750)], # Adjusted for container side
-    opacity=230
+    position=(0,0),
+    size=(1000, 300),
+    perspective_points=[(450, 420), (980, 380), (980, 680), (450, 780)],
+    opacity=240
 )
 
-# 2. Freight Image (Truck) - Needs perspective
+# 2. Freight Image (Truck) - Adjusted to be larger on the trailer
 overlay_logo(
     "/home/ubuntu/tam_logistic/base_freight.jpg",
     "/home/ubuntu/tam_logistic/logo_blue.png",
     "/home/ubuntu/tam_logistic/client/public/images/service-freight.jpg",
     position=(0,0),
-    size=(600, 150),
-    perspective_points=[(350, 300), (850, 320), (850, 500), (350, 520)], # Adjusted for trailer side
-    opacity=220
+    size=(800, 240),
+    perspective_points=[(320, 280), (900, 300), (900, 520), (320, 540)],
+    opacity=230
 )
 
-# 3. Warehouse Image (Wall) - Flat or slight perspective
+# 3. Warehouse Image (Wall) - Larger and more prominent
 overlay_logo(
     "/home/ubuntu/tam_logistic/base_warehouse.jpg",
     "/home/ubuntu/tam_logistic/logo_blue.png",
     "/home/ubuntu/tam_logistic/client/public/images/service-warehousing.jpg",
     position=(0,0),
-    size=(700, 175),
-    perspective_points=[(100, 200), (600, 200), (600, 500), (100, 800)], # Adjusted for wall
-    opacity=200
+    size=(900, 270),
+    perspective_points=[(150, 250), (650, 250), (650, 550), (150, 850)],
+    opacity=220
 )

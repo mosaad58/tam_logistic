@@ -1,4 +1,5 @@
 import { useLanguage } from "@/contexts/LanguageContext";
+import TradeRoutesMap from "@/components/TradeRoutesMap";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Ship, FileCheck, Truck, Warehouse, Globe, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
@@ -33,7 +34,8 @@ export default function Services() {
       icon: Globe,
       image: '/images/service-import-export.jpg',
       titleKey: 'service.importexport',
-      descKey: 'service.importexport.detail'
+      descKey: 'service.importexport.detail',
+      hasMap: true
     },
     {
       id: 'solutions',
@@ -88,6 +90,15 @@ export default function Services() {
                 <p className="text-lg text-muted-foreground leading-relaxed">
                   {t(service.descKey)}
                 </p>
+
+                {/* Trade Routes Map for Import/Export Section */}
+                {/* @ts-ignore */}
+                {service.hasMap && (
+                  <div className="mt-6 mb-6">
+                    <h3 className="text-lg font-semibold mb-3 text-primary">Global Trade Network</h3>
+                    <TradeRoutesMap />
+                  </div>
+                )}
                 
                 <Link href="/contact" className="flex items-center gap-2 text-accent font-semibold group cursor-pointer hover:text-accent/80 transition-colors">
                   <span>{t('common.learn_more') || 'Learn more'}</span>
