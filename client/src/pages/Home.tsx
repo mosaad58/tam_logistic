@@ -84,7 +84,7 @@ export default function Home() {
             <Card className="border-none shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
               <div className="h-48 overflow-hidden">
                 <img 
-                  src="/images/service-customs.jpg" 
+                  src="/images/service-customs-v2.jpg" 
                   alt="Customs Clearance" 
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
@@ -105,7 +105,7 @@ export default function Home() {
             <Card className="border-none shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
               <div className="h-48 overflow-hidden">
                 <img 
-                  src="/images/service-solutions.jpg" 
+                  src="/images/service-solutions-v2.jpg" 
                   alt="Business Solutions" 
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />

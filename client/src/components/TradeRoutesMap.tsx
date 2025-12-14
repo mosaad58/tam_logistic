@@ -1,16 +1,10 @@
-import { useEffect, useRef } from "react";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { useCallback } from "react";
+import { MapView } from "@/components/Map";
 
 export default function TradeRoutesMap() {
-  const mapRef = useRef<HTMLDivElement>(null);
-  const { t } = useLanguage();
-
-  useEffect(() => {
-    if (!mapRef.current || !window.google) return;
-
-    const map = new window.google.maps.Map(mapRef.current, {
-      center: { lat: 25.0, lng: 45.0 }, // Centered between Egypt, UAE, and China
-      zoom: 3,
+  const onMapReady = useCallback((map: google.maps.Map) => {
+    // Map styles
+    map.setOptions({
       styles: [
         {
           featureType: "water",
@@ -117,7 +111,7 @@ export default function TradeRoutesMap() {
     ];
 
     routes.forEach((route) => {
-      const line = new window.google.maps.Polyline({
+      new window.google.maps.Polyline({
         path: [egypt, route.to],
         geodesic: true,
         strokeColor: route.color,
@@ -131,8 +125,14 @@ export default function TradeRoutesMap() {
         map: map,
       });
     });
+  }, []);
 
-  }, [t]);
-
-  return <div ref={mapRef} className="w-full h-[400px] rounded-lg shadow-md" />;
+  return (
+    <MapView
+      initialCenter={{ lat: 25.0, lng: 45.0 }}
+      initialZoom={3}
+      onMapReady={onMapReady}
+      className="w-full h-[400px] rounded-lg shadow-md"
+    />
+  );
 }

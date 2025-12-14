@@ -11,7 +11,7 @@ export default function About() {
           <div className="order-2 md:order-1">
             <div className="relative rounded-lg overflow-hidden shadow-xl">
               <img 
-                src="/images/about-global.jpg" 
+                src="/images/about-global-v2.jpg" 
                 alt="Global Network" 
                 className="w-full h-full object-cover"
               />

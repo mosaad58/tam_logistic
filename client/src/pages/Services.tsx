@@ -18,7 +18,7 @@ export default function Services() {
     {
       id: 'customs',
       icon: FileCheck,
-      image: '/images/service-customs.jpg',
+      image: '/images/service-customs-v2.jpg',
       titleKey: 'service.customs',
       descKey: 'service.customs.detail'
     },
@@ -32,7 +32,7 @@ export default function Services() {
     {
       id: 'importexport',
       icon: Globe,
-      image: '/images/service-import-export.jpg',
+      image: '/images/service-import-export-v2.jpg',
       titleKey: 'service.importexport',
       descKey: 'service.importexport.detail',
       hasMap: true
@@ -40,7 +40,7 @@ export default function Services() {
     {
       id: 'solutions',
       icon: Truck,
-      image: '/images/service-solutions.jpg',
+      image: '/images/service-solutions-v2.jpg',
       titleKey: 'service.solutions',
       descKey: 'service.solutions.detail'
     }
