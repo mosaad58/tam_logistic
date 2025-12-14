@@ -11,7 +11,7 @@ export default function Services() {
     {
       id: 'freight',
       icon: Ship,
-      image: '/images/service-freight.jpg',
+      image: '/images/service-freight-v2.jpg',
       titleKey: 'service.freight',
       descKey: 'service.freight.detail'
     },
@@ -25,7 +25,7 @@ export default function Services() {
     {
       id: 'warehousing',
       icon: Warehouse,
-      image: '/images/service-warehousing.jpg',
+      image: '/images/service-warehousing-v2.jpg',
       titleKey: 'service.warehousing',
       descKey: 'service.warehousing.detail'
     },

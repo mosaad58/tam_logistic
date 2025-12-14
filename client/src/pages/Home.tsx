@@ -15,7 +15,7 @@ export default function Home() {
       <section className="relative h-[600px] flex items-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
-            src="/images/hero-logistics.jpg" 
+            src="/images/hero-logistics-v2.jpg" 
             alt="Logistics Port" 
             className="w-full h-full object-cover"
           />
@@ -63,7 +63,7 @@ export default function Home() {
             <Card className="border-none shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
               <div className="h-48 overflow-hidden">
                 <img 
-                  src="/images/service-freight.jpg" 
+                  src="/images/service-freight-v2.jpg" 
                   alt="Freight Services" 
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
