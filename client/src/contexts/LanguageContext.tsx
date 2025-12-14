@@ -44,7 +44,7 @@ const translations: Record<Language, Record<string, string>> = {
     'contact.form.email': 'Email',
     'contact.form.message': 'Message',
     'contact.form.submit': 'Send Message',
-    'footer.rights': '© 2025 TAM LOGISTIC LLC. All rights reserved.',
+    'footer.rights': '© 2025 TAM LOGISTIC. All rights reserved.',
     'footer.terms': 'Terms & Conditions',
     'tools.clock.title': 'Global World Clock',
     'tools.calculator.title': 'CBM Volume Calculator',
