@@ -31,7 +31,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <div className="w-8 h-8 bg-primary text-primary-foreground flex items-center justify-center rounded">
                 TL
               </div>
-              <span>TAM LOGISTIC</span>
+              <span>TAM LOGISTI</span>
             </div>
           </Link>
 
@@ -104,7 +104,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <div className="w-8 h-8 bg-white text-primary flex items-center justify-center rounded">
                 TL
               </div>
-              <span>TAM LOGISTIC</span>
+              <span>TAM LOGISTI</span>
             </div>
             <p className="text-primary-foreground/80 max-w-xs">
               {t('about.desc')}
